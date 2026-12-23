@@ -1,0 +1,137 @@
+\documentclass[letterpaper,10pt]{article}
+
+\usepackage[empty]{fullpage}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{fontawesome5}   % icons (available on Overleaf by default)
+
+% ---------- Page layout ----------
+\addtolength{\oddsidemargin}{-0.6in}
+\addtolength{\evensidemargin}{-0.6in}
+\addtolength{\textwidth}{1.2in}
+\addtolength{\topmargin}{-0.7in}
+\addtolength{\textheight}{1.4in}
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+% ---------- Colors ----------
+\definecolor{accent}{RGB}{31,78,121}
+
+% ---------- Column section heading ----------
+\newcommand{\colsection}[1]{%
+  \vspace{5pt}%
+  {\color{accent}\large\scshape\bfseries #1}\\[-5pt]%
+  {\color{accent}\rule{\linewidth}{0.6pt}}\par\vspace{2pt}}
+
+% ---------- Bullets with icon ----------
+\newcommand{\bulletsStart}{\begin{itemize}[leftmargin=0.17in, itemsep=1.5pt, parsep=0pt, topsep=2pt, label={\color{accent}\scriptsize\faChevronRight}]}
+\newcommand{\bulletsEnd}{\end{itemize}\vspace{2pt}}
+\newcommand{\resumeItem}[1]{\item\small{#1}}
+
+% ---------- Role / project headers ----------
+\newcommand{\roleBlock}[4]{%
+  \noindent\textbf{#1}\hfill{\small\color{accent}\textbf{#3}}\\[1pt]
+  {\small\textit{#2}}\\[1pt]
+  {\footnotesize\color{gray}#4}\par\vspace{1pt}}
+\newcommand{\projectBlock}[3]{%
+  \noindent\textbf{#1}\hfill{\small #2}\\[1pt]
+  {\footnotesize\color{gray}#3}\par\vspace{1pt}}
+
+% ---------- Left column helpers ----------
+\newcommand{\skillgroup}[2]{%
+  {\small\color{accent}\textbf{#1}}\\[-1pt]
+  {\small #2}\par\vspace{4pt}}
+\newcommand{\impact}[2]{%
+  {\color{accent}\small #1}\ {\small #2}\par\vspace{3pt}}
+
+\begin{document}
+
+%========================= HEADER =========================
+\begin{center}
+  {\Huge \scshape\color{accent} Ajay Kathwate} \\ \vspace{3pt}
+  {\small \textbf{Software Engineer $|$ Backend Systems \& Applied AI $|$ Java, Python, Go, AWS}} \\ \vspace{4pt}
+  \small
+  \faMapMarker*\ Pune, India \quad
+  % The phone number is on the real PDF only: this copy lives in a public repo.
+  \faEnvelope\ \href{mailto:ajay.kathwatee@gmail.com}{ajay.kathwatee@gmail.com} \\ \vspace{2pt}
+  \faLinkedin\ \href{https://linkedin.com/in/ajaykathwate}{LinkedIn} \quad
+  \faGithub\ \href{https://github.com/ajaykathwate}{GitHub} \quad
+  \faCode\ \href{https://leetcode.com/u/ajaykathwate}{LeetCode}
+\end{center}
+\vspace{-4pt}
+
+%========================= LEFT COLUMN =========================
+\begin{minipage}[t]{0.285\textwidth}
+\raggedright
+
+\colsection{Summary}
+{\small Software Engineer with 2.5+ years of experience building Java/Spring Boot backends and production LLM features on AWS. Shipped an Amazon Bedrock support chatbot that orchestrates 6 enterprise APIs with secure payments and PII protection, working directly with clients from requirements to demos to production.}
+
+\colsection{Impact}
+\impact{\faRobot}{\textasciitilde~50 customer chats/day}
+\impact{\faPlug}{6 APIs via tool calling}
+\impact{\faBolt}{Cold start 8--9\,s $\rightarrow$ 2--3\,s}
+\impact{\faUsers}{Weekly client-facing demos}
+
+\colsection{Technical Skills}
+\skillgroup{\faCode\ Languages}{Java, TS/JS, Python, SQL}
+\skillgroup{\faLayerGroup\ Frameworks}{Spring Boot, Spring MVC, Spring Security, Spring Data JPA}
+\skillgroup{\faDatabase\ Databases \& Messaging}{MySQL, PostgreSQL,\\Redis}
+\skillgroup{\faRobot\ AI \& Integrations}{Amazon Bedrock, Amazon Connect, LLM Tool Calling, Prompt Engineering, PII Masking, Webhooks}
+\skillgroup{\faCloud\ Cloud \& DevOps}{AWS (Lambda, API Gateway, Bedrock, Connect, EC2), Docker, GitHub Actions, CI/CD, Linux}
+\skillgroup{\faProjectDiagram\ Concepts}{REST APIs, Microservices, System Design, Idempotency, Caching, Rate Limiting, Database Indexing, Production Troubleshooting}
+
+\colsection{Education}
+{\small\textbf{Bachelor of Engineering}\\
+Computer Engineering\\
+Modern Education Society's College of Engineering, Pune\\
+{\color{accent}\textbf{2019 -- 2023}}}
+
+\end{minipage}%
+\hfill
+%========================= RIGHT COLUMN =========================
+\begin{minipage}[t]{0.69\textwidth}
+\raggedright
+
+\colsection{Experience}
+
+\roleBlock{Software Developer}{Cognizant Technology Solutions, Pune}{Feb 2026 -- Present}{US toll-collection platform $\cdot$ Java 21, Spring, AWS Lambda, Connect, Bedrock, Python}
+\bulletsStart
+  \resumeItem{Designed and shipped an end-to-end AI support chatbot using \textbf{Amazon Connect, Amazon Bedrock, and a Python Lambda orchestrator}, integrated with existing Java backend services and handling \textbf{\textasciitilde50 customer chats per day}.}
+  \resumeItem{Built prompt-driven \textbf{tool calling} that maps user intent to \textbf{6 Java backend APIs} (account, dispute, and payment queries), with escalation to human agents for any request the bot cannot resolve on its own.}
+  \resumeItem{Worked directly with client stakeholders through \textbf{weekly demos}, gathering feedback, proposing improvements, and iterating on evolving requirements from design through production release.}
+  \resumeItem{Built secure payment-link generation using signed \textbf{JWTs} (single-use, 15-minute expiry) and enforced customer identity checks in the backend APIs themselves, independent of model output, with \textbf{PII masked before model invocation}.}
+  \resumeItem{Cut Java Lambda cold-start latency from \textbf{\textasciitilde8--9\,s to \textasciitilde2--3\,s} (roughly 70\% faster), eliminating chat timeout failures and keeping conversations responsive.}
+  \resumeItem{Delivered billing and payment module features (monthly statements, payment workflows) and root-caused high-priority balance bugs (unapplied, receivable, unbilled) across card, cash, and auto-pay flows by analysing thousands of payment records.}
+\bulletsEnd
+
+\roleBlock{Associate Software Engineer}{Akrity Computing, Bangalore}{Mar 2024 -- Dec 2025}{Healthcare platform $\cdot$ Java, Spring Boot, MySQL, RabbitMQ, AWS EC2, Terraform}
+\bulletsStart
+  \resumeItem{Owned REST APIs for a healthcare platform with role-based access control and strict state-machine transitions (Shipped $\rightarrow$ Delivered $\rightarrow$ Registered), preventing invalid state changes and preserving a complete audit trail.}
+  \resumeItem{Integrated FHIR/HL7-based external health systems by building webhook listeners, retry queues, and idempotent request handlers to survive flaky third-party APIs.}
+  \resumeItem{Owned a client-facing module end-to-end, translating requirements into API and backend implementations, coordinating with external teams, and driving development, testing, and production deployment.}
+  \resumeItem{Refactored tightly coupled legacy modules and drove regular code reviews, identifying recurring defect patterns and improving code quality, maintainability, and consistency.}
+\bulletsEnd
+
+\colsection{Projects}
+
+\projectBlock{Previa -- Live Preview Environments for GitHub PRs}{\href{https://github.com/ajaykathwate/Previa}{\underline{GitHub (Open Source)} $\nearrow$}}{Go, PostgreSQL, River, Docker, BuildKit, gVisor, Traefik, GitHub Apps API, GitHub Actions}
+\bulletsStart
+    \resumeItem{Built a self-hosted developer platform that provisions isolated HTTPS preview environments for GitHub PRs, enabling developers to test changes against their exact commits before merging.}
+
+    \resumeItem{Designed a two-service Go backend using \textbf{PostgreSQL and River} for webhook-driven job processing, with generation/revision fencing and reconciliation to handle retries, stale builds, and partial failures.}
+
+    \resumeItem{Implemented secure build execution using rootless \textbf{BuildKit}, resource-limited containers, isolated networks, and a custom egress proxy, with AES-256-GCM encrypted secrets withheld from forked repositories.}
+
+    \resumeItem{Integrated \textbf{GitHub Apps and GitHub Actions} for PR status reporting, and built a versioned \textbf{Traefik} routing controller with wildcard TLS via Let's Encrypt for reliable preview deployments.}
+\bulletsEnd
+
+\end{minipage}
+
+\end{document}

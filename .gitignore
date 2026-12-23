@@ -1,0 +1,12 @@
+node_modules
+dist
+*.local
+.env*
+test-results
+playwright-report
+.DS_Store
+Thumbs.db
+
+# Ajay's original photo carries GPS data in its EXIF: it never leaves this machine.
+# Only the metadata-free derivatives in public/img/ (npm run photo) are published.
+assets/ajay-profile-pic.jpg
