@@ -19,5 +19,5 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["vite.config.ts", "playwright.config.ts", "scripts/**/*.mts", "tests"]
+  "include": ["vite.config.ts", "playwright.config.ts", "scripts/**/*.mts", "biodata/tools", "tests"]
 }

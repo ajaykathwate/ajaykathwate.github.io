@@ -17,14 +17,18 @@ const plain = tex
   .replace(/\s+/g, ' ');
 const flat = (s: string) => s.replace(/\*\*/g, '').replace(/\s+/g, ' ');
 
+/** Every file under `dir`, skipping dot-folders such as the biodata's git-ignored `.local/`. */
 const walk = (dir: string): string[] =>
-  readdirSync(dir).flatMap((f) => {
-    const p = join(dir, f);
-    return statSync(p).isDirectory() ? walk(p) : [p];
-  });
+  readdirSync(dir)
+    .filter((f) => !f.startsWith('.'))
+    .flatMap((f) => {
+      const p = join(dir, f);
+      return statSync(p).isDirectory() ? walk(p) : [p];
+    });
 /** Everything that ends up on the site or in the public repository. */
 const textFiles = [
   ...walk('src'),
+  ...walk('biodata'),
   ...walk('public'),
   ...walk('docs'),
   ...walk('tests'),

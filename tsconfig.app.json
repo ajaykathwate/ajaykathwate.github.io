@@ -20,5 +20,5 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["src", "site.config.ts"]
+  "include": ["src", "site.config.ts", "biodata/*.ts"]
 }

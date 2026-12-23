@@ -13,7 +13,25 @@ export default defineConfig({
   base,
   plugins: [react(), tailwindcss()],
   resolve: { alias: { '@': r('./src') } },
-  build: { target: 'es2022' },
+  build: {
+    target: 'es2022',
+    // Two pages: the portfolio, and the separate biodata page (biodata/).
+    rolldownOptions: { input: { main: r('./index.html'), biodata: r('./biodata/index.html') } },
+  },
+  server: {
+    fs: {
+      // Vite's own list, plus the biodata's plain sources: never served, even with --host on the local network.
+      deny: [
+        '.env',
+        '.env.*',
+        '*.{crt,pem,key,p12,pfx,cer,der}',
+        '.npmrc',
+        '.yarnrc.yml',
+        '**/.git/**',
+        '**/.local/**',
+      ],
+    },
+  },
   test: {
     include: ['tests/unit/**/*.test.ts'],
     environment: 'node',

@@ -18,7 +18,8 @@
     "test:e2e": "playwright test",
     "check": "npm run typecheck && npm run lint && npm test",
     "photo": "node scripts/photo.mjs",
-    "reference": "tsx scripts/reference.mts"
+    "reference": "tsx scripts/reference.mts",
+    "biodata:seal": "tsx biodata/tools/seal.ts"
   },
   "dependencies": {
     "@fontsource-variable/geist": "5.3.1",

@@ -2,6 +2,8 @@
 
 Ajay Kathwate's portfolio: a dark, horizontal, full-screen deck (six panels) aimed at AI Engineer, Forward Deployed Engineer and Software Engineer roles. README.md explains what it is and how to run it. These are the rules.
 
+`biodata/` is a separate, private page with its own rules in `biodata/CLAUDE.md`. Nothing below applies to it, and nothing from it goes on the portfolio.
+
 ## Facts
 
 - `docs/resume.tex` is the **only** source of facts. Never invent, round or embellish numbers, dates, clients, features or technologies. Change the résumé first, then `src/content/resume.ts`.
